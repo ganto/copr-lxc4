@@ -527,6 +527,10 @@ export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
 %endif
 
 %changelog
+* Sat Nov 28 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 7.7-0.1
+- Update to 7.7
+- Update swagger-ui to v5.36.0
+
 * Sat Nov 07 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 7.6-0.2
 - Fix crash during bash completion due to faulty x/sys (ppc64le)
 
