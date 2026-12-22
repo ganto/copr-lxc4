@@ -73,6 +73,9 @@ install -m 0644 -vp %{name}.1           %{buildroot}%{_mandir}/man1/
 %gopkgfiles
 
 %changelog
+* Tue Dec 22 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 3.4.0-0.1
+- Update to 3.4.0
+
 * Mon Mar 16 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 3.3.1-0.1
 - Update to 3.3.1.
 
