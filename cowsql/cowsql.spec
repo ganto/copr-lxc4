@@ -1,5 +1,5 @@
 %global forgeurl https://github.com/cowsql/cowsql
-Version:        1.15.9
+Version:        1.15.10
 %forgemeta
 
 Name:           cowsql
