@@ -65,152 +65,9 @@ index bf06785..0000000
 -	require.NoError(t, err)
 -	require.Regexp(t, regexp.MustCompile(`^\d{4}\.\d{2}\.\d{2}$`), release)
 -}
-diff --git a/sources/openeuler-http_test.go b/sources/openeuler-http_test.go
-deleted file mode 100644
-index b659372..0000000
---- a/sources/openeuler-http_test.go
-+++ /dev/null
-@@ -1,86 +0,0 @@
--package sources
--
--import (
--	"net/http"
--	"testing"
--
--	"github.com/stretchr/testify/require"
--)
--
--func TestGetLatestRelease(t *testing.T) {
--	s := &openEuler{}
--	s.client = http.DefaultClient
--
--	tests := []struct {
--		url        string
--		release    string
--		want       string
--		shouldFail bool
--	}{
--		{
--			"https://repo.openeuler.org/",
--			"22.03",
--			"22.03-LTS-SP4",
--			false,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"20.03",
--			"20.03-LTS-SP4",
--			false,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"20.03-LTS",
--			"20.03-LTS-SP4",
--			false,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"20.03-LTS-SP1",
--			"20.03-LTS-SP1",
--			false,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"21.03",
--			"21.03",
--			false,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"22.00", // non-existed release
--			"",
--			true,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"BadRelease", // invalid format
--			"",
--			true,
--		},
--		{
--			"https://repo.openeuler.org/",
--			"", // null string
--			"",
--			true,
--		},
--		{
--			"foobar", // invalid url
--			"22.03",
--			"",
--			true,
--		},
--	}
--
--	for _, test := range tests {
--		release, err := s.getLatestRelease(test.url, test.release)
--		if test.shouldFail {
--			require.NotNil(t, err)
--		} else {
--			require.NoError(t, err)
--			require.NotEmpty(t, release)
--			require.Equal(t, test.want, release)
--		}
--	}
--}
-diff --git a/sources/openwrt-http_test.go b/sources/openwrt-http_test.go
-deleted file mode 100644
-index b55f7bf..0000000
---- a/sources/openwrt-http_test.go
-+++ /dev/null
-@@ -1,39 +0,0 @@
--package sources
--
--import (
--	"net/http"
--	"regexp"
--	"testing"
--
--	"github.com/stretchr/testify/require"
--)
--
--func TestOpenWrtHTTP_getLatestServiceRelease(t *testing.T) {
--	s := &openwrt{}
--	s.client = http.DefaultClient
--
--	tests := []struct {
--		release string
--		want    *regexp.Regexp
--	}{
--		{
--			"22.03",
--			regexp.MustCompile(`22\.03\.\d+`),
--		},
--		{
--			"23.05",
--			regexp.MustCompile(`23\.05\.\d+`),
--		},
--		{
--			"24.10",
--			regexp.MustCompile(`24\.10\.\d+`),
--		},
--	}
--
--	for _, tt := range tests {
--		baseURL := "https://downloads.openwrt.org/releases/"
--		release, err := s.getLatestServiceRelease(baseURL, tt.release)
--		require.NoError(t, err)
--		require.Regexp(t, tt.want, release)
--	}
--}
-commit c9a2fbb15fa01bbf8cfe6e76114257533a5b831b
-Author: Reto Gantenbein <reto.gantenbein@linuxmonk.ch>
-Date:   Wed Jun 29 22:15:32 2022 +0200
-
-    Disable tests that need access to GPG keyserver
-
 diff --git a/sources/common_test.go b/sources/common_test.go
 deleted file mode 100644
-index 8105467..0000000
+index 5840e86..0000000
 --- a/sources/common_test.go
 +++ /dev/null
 @@ -1,226 +0,0 @@
@@ -225,7 +82,7 @@ index 8105467..0000000
 -	"path/filepath"
 -	"testing"
 -
--	incus "github.com/lxc/incus/v6/shared/util"
+-	incus "github.com/lxc/incus/v7/shared/util"
 -	"github.com/sirupsen/logrus"
 -	"github.com/stretchr/testify/require"
 -
@@ -438,5 +295,142 @@ index 8105467..0000000
 -				require.Equal(t, tt.expectSkipVerify, skip)
 -			}
 -		})
+-	}
+-}
+diff --git a/sources/openeuler-http_test.go b/sources/openeuler-http_test.go
+deleted file mode 100644
+index b659372..0000000
+--- a/sources/openeuler-http_test.go
++++ /dev/null
+@@ -1,86 +0,0 @@
+-package sources
+-
+-import (
+-	"net/http"
+-	"testing"
+-
+-	"github.com/stretchr/testify/require"
+-)
+-
+-func TestGetLatestRelease(t *testing.T) {
+-	s := &openEuler{}
+-	s.client = http.DefaultClient
+-
+-	tests := []struct {
+-		url        string
+-		release    string
+-		want       string
+-		shouldFail bool
+-	}{
+-		{
+-			"https://repo.openeuler.org/",
+-			"22.03",
+-			"22.03-LTS-SP4",
+-			false,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"20.03",
+-			"20.03-LTS-SP4",
+-			false,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"20.03-LTS",
+-			"20.03-LTS-SP4",
+-			false,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"20.03-LTS-SP1",
+-			"20.03-LTS-SP1",
+-			false,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"21.03",
+-			"21.03",
+-			false,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"22.00", // non-existed release
+-			"",
+-			true,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"BadRelease", // invalid format
+-			"",
+-			true,
+-		},
+-		{
+-			"https://repo.openeuler.org/",
+-			"", // null string
+-			"",
+-			true,
+-		},
+-		{
+-			"foobar", // invalid url
+-			"22.03",
+-			"",
+-			true,
+-		},
+-	}
+-
+-	for _, test := range tests {
+-		release, err := s.getLatestRelease(test.url, test.release)
+-		if test.shouldFail {
+-			require.NotNil(t, err)
+-		} else {
+-			require.NoError(t, err)
+-			require.NotEmpty(t, release)
+-			require.Equal(t, test.want, release)
+-		}
+-	}
+-}
+diff --git a/sources/openwrt-http_test.go b/sources/openwrt-http_test.go
+deleted file mode 100644
+index b55f7bf..0000000
+--- a/sources/openwrt-http_test.go
++++ /dev/null
+@@ -1,39 +0,0 @@
+-package sources
+-
+-import (
+-	"net/http"
+-	"regexp"
+-	"testing"
+-
+-	"github.com/stretchr/testify/require"
+-)
+-
+-func TestOpenWrtHTTP_getLatestServiceRelease(t *testing.T) {
+-	s := &openwrt{}
+-	s.client = http.DefaultClient
+-
+-	tests := []struct {
+-		release string
+-		want    *regexp.Regexp
+-	}{
+-		{
+-			"22.03",
+-			regexp.MustCompile(`22\.03\.\d+`),
+-		},
+-		{
+-			"23.05",
+-			regexp.MustCompile(`23\.05\.\d+`),
+-		},
+-		{
+-			"24.10",
+-			regexp.MustCompile(`24\.10\.\d+`),
+-		},
+-	}
+-
+-	for _, tt := range tests {
+-		baseURL := "https://downloads.openwrt.org/releases/"
+-		release, err := s.getLatestServiceRelease(baseURL, tt.release)
+-		require.NoError(t, err)
+-		require.Regexp(t, tt.want, release)
 -	}
 -}

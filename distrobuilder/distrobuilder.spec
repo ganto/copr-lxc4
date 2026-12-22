@@ -1,6 +1,6 @@
 # https://github.com/lxc/distrobuilder
 %global goipath github.com/lxc/distrobuilder
-Version:        3.3.1
+Version:        3.4.0
 %gometa
 
 %global godocs      AUTHORS CONTRIBUTING.md
@@ -14,7 +14,8 @@ License:        Apache-2.0
 URL:            %{gourl}
 Source0:        https://linuxcontainers.org/downloads/distrobuilder/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Disable-online-tests.patch
-Patch1:         %{name}-%{version}-Fix-securejoin-OpenInRoot-import.patch
+# Backport of https://github.com/lxc/distrobuilder/commit/d163c3913e8eed40f06440990c4d406b0fb97495
+Patch1:         %{name}-%{version}-Fix-vet-errors-in-compression-level-messages.patch
 
 BuildRequires:  gnupg2
 BuildRequires:  gpgme-devel
@@ -31,6 +32,7 @@ Requires:       xz
 
 Recommends:     debootstrap
 Recommends:     genisoimage
+Recommends:     gzip
 Recommends:     hivex
 
 %description

@@ -1,0 +1,37 @@
+From d163c3913e8eed40f06440990c4d406b0fb97495 Mon Sep 17 00:00:00 2001
+From: JUN JIE NAN <nanjunjie@gmail.com>
+Date: Tue, 27 Oct 2026 14:43:01 +0800
+Subject: [PATCH] shared: fix vet errors in compression level messages
+
+Two Errorf calls format an int level with %q. Go vet rejects them.
+
+Signed-off-by: JUN JIE NAN <nanjunjie@gmail.com>
+---
+ shared/util.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/shared/util.go b/shared/util.go
+index 6f8113c..62a2a3f 100644
+--- a/shared/util.go
++++ b/shared/util.go
+@@ -437,7 +437,7 @@ func ParseCompression(compression string) (string, *int, error) {
+ 			return "", nil, fmt.Errorf("Compression method %q does not support specifying levels", compression)
+ 		}
+ 
+-		return "", nil, fmt.Errorf("Invalid compression level %q for method %q", level, compression)
++		return "", nil, fmt.Errorf("Invalid compression level %d for method %q", level, compression)
+ 	}
+ 
+ 	if compression == "lzo" {
+@@ -480,7 +480,7 @@ func ParseSquashfsCompression(compression string) (string, *int, error) {
+ 			return "", nil, fmt.Errorf("Squashfs compression method %q does not support specifying levels", compression)
+ 		}
+ 
+-		return "", nil, fmt.Errorf("Invalid squashfs compression level %q for method %q", level, compression)
++		return "", nil, fmt.Errorf("Invalid squashfs compression level %d for method %q", level, compression)
+ 	}
+ 
+ 	if compression == "lzop" {
+-- 
+2.56.1
+
