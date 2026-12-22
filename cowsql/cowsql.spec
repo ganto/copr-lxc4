@@ -62,6 +62,9 @@ make check
 %{_includedir}/%{name}.h
 
 %changelog
+* Tue Dec 22 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 1.15.10-0.1
+- Update to 1.15.10
+
 * Fri Aug 01 2025 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 1.15.9-0.1
 - Update to 1.15.9
 
