@@ -526,6 +526,9 @@ export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
 %endif
 
 %changelog
+* Wed Dec 23 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 7.8-0.1
+- Update to 7.8
+
 * Sat Nov 28 2026 Reto Gantenbein <reto.gantenbein@linuxmonk.ch> 7.7-0.1
 - Update to 7.7
 - Update swagger-ui to v5.36.0
